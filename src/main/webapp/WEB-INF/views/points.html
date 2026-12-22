@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Проверка точки</title>
+    <link rel="stylesheet" th:href="@{/static/style.css}">
+    <link rel="icon" type="image/jpeg" th:href="@{/static/saya.jpg}">
+    <script defer th:src="@{/static/script.js}"></script>
+</head>
+<body>
+<header>
+    <p>ФИО: Семенова Елена Вячеславовна</p>
+    <p>Группа: P3213</p>
+    <p>Вариант: 99999</p>
+</header>
+
+<section>
+    <div class="cat">
+        <form id="pointForm" method="post" th:action="@{/check}" autocomplete="off">
+            <div>
+                <span>X:</span>
+                <label th:each="x : ${#numbers.sequence(-4, 4)}">
+                    <input type="radio" name="x" th:value="${x}"><span th:text="${x}"></span>
+                </label>
+            </div>
+            <div>
+                <label for="y">Y (-5 &lt; Y &lt; 3):</label>
+                <input id="y" type="text" name="y" inputmode="decimal">
+            </div>
+            <div>
+                <span>R:</span>
+                <button th:each="r : ${#numbers.sequence(1, 5)}" type="button" class="r-btn"
+                        th:value="${r}" th:text="${r}" th:attr="aria-pressed=${r == radius}"></button>
+                <input type="hidden" name="r" th:value="${radius}">
+            </div>
+            <div id="error" class="error-msg" role="alert"></div>
+            <button type="submit">Нажми</button>
+        </form>
+
+        <canvas id="graph" width="864" height="864" aria-label="Область на координатной плоскости"></canvas>
+        <form id="graphForm" method="post" th:action="@{/check}" hidden>
+            <input name="graph" value="true" type="hidden">
+            <input name="x" type="hidden">
+            <input name="y" type="hidden">
+            <input name="r" type="hidden">
+        </form>
+    </div>
+
+    <div class="results">
+        <div class="table-wrap">
+            <table>
+                <thead>
+                <tr><th>X</th><th>Y</th><th>R</th><th>Результат</th></tr>
+                </thead>
+                <tbody>
+                <tr th:each="point : ${results}" th:class="${point.hit ? 'hit' : 'miss'}">
+                    <td th:text="${point.x}"></td>
+                    <td th:text="${point.y}"></td>
+                    <td th:text="${point.r}"></td>
+                    <td th:text="${point.hit ? 'Попадание' : 'Промах'}"></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <p><a class="back-link" th:href="@{/}">← Статистика</a></p>
+    </div>
+</section>
+</body>
+</html>

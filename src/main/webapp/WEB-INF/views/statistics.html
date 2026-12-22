@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Статистика точек</title>
+    <link rel="stylesheet" th:href="@{/static/style.css}">
+    <link rel="icon" type="image/jpeg" th:href="@{/static/saya.jpg}">
+</head>
+<body>
+<header><p>Статистика точек</p></header>
+<main>
+    <table>
+        <tr><th>Всего точек</th><td th:text="${stats.total}">0</td></tr>
+        <tr><th>Попадания</th><td th:text="${stats.hits}">0</td></tr>
+        <tr><th>Промахи</th><td th:text="${stats.misses}">0</td></tr>
+        <tr><th>Последняя очистка</th><td th:text="${stats.lastClear}"></td></tr>
+    </table>
+    <p><button type="button" id="clear">Очистить все точки</button></p>
+    <a class="back-link" th:href="@{/points}">Проверить точку →</a>
+</main>
+
+<div class="overlay" id="overlay" hidden>
+    <form class="modal" role="dialog" aria-modal="true" aria-labelledby="question"
+          method="post" th:action="@{/clear}">
+        <b id="question">Удалить все точки?</b>
+        <p>История проверок очистится у всех пользователей.</p>
+        <button type="button" id="cancel">Отмена</button>
+        <button type="submit">Удалить все точки</button>
+    </form>
+</div>
+<script>
+    const overlay = document.getElementById("overlay");
+    const main = document.querySelector("main");
+    const clearButton = document.getElementById("clear");
+    const cancelButton = document.getElementById("cancel");
+
+    clearButton.onclick = () => {
+        main.inert = true;
+        overlay.hidden = false;
+        cancelButton.focus();
+    };
+    cancelButton.onclick = () => {
+        overlay.hidden = true;
+        main.inert = false;
+        clearButton.focus();
+    };
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape" && !overlay.hidden) cancelButton.click();
+    });
+</script>
+</body>
+</html>

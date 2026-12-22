@@ -1,0 +1,98 @@
+html { min-height: 100%; }
+
+body {
+    background-color: #ffd9ec;
+    font-family: Arial, sans-serif;
+    background-image: url(saya3.JPEG);
+    background-repeat: no-repeat;
+    background-size: cover;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+header {
+    font-family: fantasy;
+    color: #ffc0e2;
+    font-size: 30px;
+    text-align: center;
+}
+
+p { color: #dca7d3; }
+header > p { margin: 4px 0; }
+form > div { margin-bottom: 15px; }
+section label { margin-right: 4px; white-space: nowrap; }
+input { padding: 0.3%; }
+form { color: #ffc0e2; }
+
+.r-btn { padding: 2px 6px; margin: 0 2px; }
+.r-btn[aria-pressed=true] {
+    background-color: #d384ae;
+    color: #ffc0e2;
+}
+
+.error-msg {
+    color: #ff4d6d;
+    font-weight: bold;
+    min-height: 1.2em;
+}
+
+table { border-collapse: collapse; width: 100%; }
+td, th {
+    border: 1px solid #c77b9e;
+    padding: 6px 10px;
+}
+th { background-color: #d384ae; }
+.hit, main td { background-color: #ffc0e2; }
+.miss { background-color: #df9fc2; }
+
+#graph {
+    width: 400px;
+    max-width: calc(100% - 4px);
+    height: auto;
+    margin: 2px;
+    outline: 2px solid #dca7d3;
+    background-color: #ecc9dc;
+    cursor: crosshair;
+}
+
+section {
+    display: flex;
+    gap: 80px;
+    align-items: flex-start;
+    max-width: 100%;
+}
+.cat {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 404px;
+    max-width: 100%;
+}
+.results { flex: 1; min-width: 0; max-width: 100%; }
+.table-wrap { max-height: 500px; overflow: auto; }
+.back-link { color: #ffc0e2; font-size: 18px; }
+
+.overlay:not([hidden]) {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    place-items: center;
+}
+.modal {
+    background-color: #ecc9dc;
+    border: 2px solid #c77b9e;
+    padding: 15px;
+    color: black;
+}
+.modal p { color: black; }
+
+@media (max-width: 740px) {
+    section { flex-direction: column; gap: 4px; }
+}
+@media (max-width: 600px) {
+    body {
+        background-image: url(saya4.jpg);
+        background-position: top center;
+    }
+}
